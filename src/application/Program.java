@@ -1,6 +1,7 @@
 package application;
 
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Scanner;
@@ -60,13 +61,18 @@ public class Program {
 			HourContract contrato = new HourContract(data,ValuePerHour,duracao);
 			trabalhador.addContract(contrato);
 			}
-		
-		System.out.println(trabalhador.toString());
-		for(HourContract contratos: trabalhador.getContracs()) {
-			System.out.println(contratos);
-		}
+
 		
 		System.out.println("Insira o mês e o ano para calcular a renda (MM/AAAA):");
+		String entradaMesAno = sc.next();
+		DateTimeFormatter fmt2 = DateTimeFormatter.ofPattern("MM/yyyy");
+		YearMonth mesAno = YearMonth.parse(entradaMesAno,fmt2);
+		int mes = mesAno.getMonthValue();
+		int ano = mesAno.getYear();
+		double rendaDoMes = trabalhador.income(mes, ano);
+		
+		System.out.println(trabalhador.toString());
+		System.out.printf("Renda do mês %s : %.2f",mesAno.format(fmt2), rendaDoMes);
 		
 		sc.close();
 		}

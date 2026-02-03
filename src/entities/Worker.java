@@ -1,5 +1,6 @@
 package entities;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 import entities.enums.WorkerLevel;
@@ -81,7 +82,16 @@ public class Worker {
 		this.contracs = contracs;
 	}
 
-
+	public double income(int mes, int ano) {
+		double totalValueContrato = 0;
+		for(HourContract contrato : contracs) {
+			LocalDate dataContrato= contrato.getData();
+			if(mes == dataContrato.getMonthValue() && ano == dataContrato.getYear()) {
+				totalValueContrato += contrato.totalValorPorHora();
+			}
+		}
+		return totalValueContrato + baseSalary;
+	}
 
 	@Override
 	public String toString() {
